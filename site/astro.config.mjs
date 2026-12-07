@@ -2,9 +2,12 @@ import { defineConfig, fontProviders } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 import { sourcesPlugin, dropTitlePlugin, disagreementLabelPlugin, quotesPlugin } from './src/lib/sources-plugin.mjs';
 
-const base = '/';
+// GitHub Pages serves the site from /<repo>/ unless it has a custom domain;
+// the workflow passes the path in. Always one trailing slash.
+const base = `${(process.env.BASE_PATH ?? '').replace(/\/+$/, '')}/`;
 
 export default defineConfig({
+  site: process.env.SITE_ORIGIN || undefined,
   base,
   trailingSlash: 'always',
   fonts: [
