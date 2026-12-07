@@ -4,7 +4,6 @@ No guide in this set bans modes.
 From Lisa UI Guidelines (1983) onward they define a mode by what it restricts, admit that modes survive mainly because they are easy to program, and then publish a short list of the ones they will accept.
 The lists overlap heavily across Apple, NeXT, IBM and Microsoft: modes the user holds in place with a key or button, alerts, and tools picked from a palette, each on condition that the mode is chosen by the user, visible, and easy to leave.
 The most durable idea is the spring-loaded mode, which ten books between 1985 and 2009 prefer to any mode that locks, and which produced the most reusable designs here: the Windows 95 pen eraser that expires with the stroke, SGI's hold-Alt view overlay for 3D editing, and Motif's menus that work both pressed and posted.
-Other finds are smaller and sharper.
 Lisa has a one-question test for a hidden mode.
 Macintosh HIG (1995) admits that a visible indicator does not guarantee users will track a mode, and says to delete the mode if testing shows errors.
 NeXT assigned numeric thresholds (1, 5, 10) to decide what else may run during each kind of mode.

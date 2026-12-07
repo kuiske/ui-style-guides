@@ -24,8 +24,7 @@ A PC is used in a few long sessions.
 A handheld is picked up many times a day for a moment each time.
 Zen of Palm concludes that copying PC design to a handheld gets the situation backwards, because the two patterns are opposites.
 Palm OS UI Guidelines turns the finding into a test.
-It gives no response time in milliseconds.
-It gives a social situation: someone on the phone is proposing a time or asking for a number, and the user has to set the appointment or find the number as fast as the other person speaks.
+It sets a social test instead of a response time in milliseconds: someone on the phone is proposing a time or asking for a number, and the user has to set the appointment or find the number as fast as the other person speaks.
 The test covers the number of steps as well as the latency.
 The same page puts the cost of failing it in plain terms: an extra 30 seconds is tolerable during three hours at a desk and intolerable when the whole job is one lookup.
 
@@ -134,7 +133,7 @@ Newton 2.0 UI Guidelines (1996) derives screen layout from where the pen hand re
 Tappable controls go at the bottom, the user's data in the middle, and titles and other descriptors at the top, so that reaching for a button never hides the user's own information.
 If controls have to go on a side, the user must be able to choose left or right to suit their handedness.
 Hildon 2.2 / Maemo (2009) states the same concern in one sentence and adds that elements should be grouped so they can be reached with minimum hand movement.
-iOS HIG (2011) applies it to games: the key action belongs in the top half and the controls below, so that fingers do not cover the action.
+iOS HIG (2011) applies it to games: the main action belongs in the top half and the controls below, so that fingers do not cover the action.
 
 > "it's best to keep tappable controls at the bottom of the screen, have the user enter data in the middle of the screen, and display titles and other descriptors at the top of the screen. This way, the most important information (the user's information) isn't obscured each time he or she taps a button."
 > — Newton 2.0 UI Guidelines (1996), pp. 35, 105

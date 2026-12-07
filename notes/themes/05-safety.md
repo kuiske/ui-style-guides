@@ -294,7 +294,6 @@ Today: multi-level undo with a separate Redo command is the norm on the desktop.
 
 Windows 95 Interface Guidelines (1995) rules that text removed with Delete or Backspace must not be placed on the Clipboard, because that would silently destroy whatever the user had there.
 The consequence is that deleted text has no second home, and the guide draws the conclusion itself: these contexts need at least a single level of undo.
-It is a small example of working out what protection is owed from where the data goes.
 
 > "Do not place deleted text on the Clipboard. For this reason, include at least a single-level undo operation in these contexts."
 > — Windows 95 Interface Guidelines (1995), p. 60
@@ -358,7 +357,7 @@ The Workspace Manager's file viewer breaks its close button when what it display
 ### Save is the default answer because, to many users, closing means saving
 
 OpenStep UI Guidelines (1996) specifies the panel shown when a window with unsaved changes is closed: Cancel, Don't Save and Save, with Save as the default.
-The reason given is an observation about users, not a matter of caution.
+The guide bases this on user habit: people often expect closing a document to save it.
 When closing has some other consequence, such as killing a command that is running in a terminal window, the buttons are Cancel and Close Anyway.
 The panel must never appear unless something would actually be lost.
 
@@ -407,7 +406,6 @@ OpenStep adds a rule about honesty in the panel when the quit was caused by some
 NeXTSTEP 3.3 UI Guidelines (1995) and OpenStep UI Guidelines (1996) share a rule, in the same words, for a document opened in a form that cannot be saved even through Save As: the application refuses editing on screen from the start.
 Apple HIG, Mac OS X (2009) handles the neighbouring case of a locked or read-only document, where a copy can still be saved.
 It lets the user edit, but when they save or quit it replaces the usual Save Changes alert with a sheet that explains the situation and offers three ways on: save a copy, reject the changes, or keep editing.
-The two rules together cover the ground: block early when there is no way out, and when there is one, present it as a designed path.
 
 > "Waiting until the user is ready to save changes is too late."
 > — NeXTSTEP 3.3 UI Guidelines (1995), p. 70
@@ -656,7 +654,7 @@ The layout does the work a confirmation dialog would otherwise do.
 Nokia 7710 / Series 90 (2004) has the backup to memory card do a second job.
 Alongside the originals, it converts the files it can into PC formats, so the card can be read in a card reader on a PC with no device present.
 Restore copies back only the originals.
-A backup that can be read without the device that made it is unusual, and the idea deserves a second look.
+A backup that can be read without the device that made it is unusual.
 
 > "the backup process also converts applicable files to an appropriate PC file format and saves these onto the memory card."
 > — Nokia 7710 / Series 90 (2004), p. 117

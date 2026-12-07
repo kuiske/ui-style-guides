@@ -189,7 +189,7 @@ Today: operating system keyboard settings still expose the same two values, the 
 SGI Indigo Magic (1996) sets frame-rate thresholds for 3D views: below 8 frames per second interaction feels cumbersome, 10–12 will do for editing, and 15 is the minimum for a fluid feel.
 If a scene cannot reach these, the application should degrade detail during motion (drop textures, switch to wireframe, update only one view) and return to the full rendering when the user stops.
 Where users sometimes need full fidelity while moving, the choice should be theirs, and the frame rate should never fall below 8 without the user's confirmation.
-The numbers reflect 1996 hardware, but the pattern is the lasting part.
+The numbers reflect 1996 hardware.
 
 > "Most users are satisfied with such a trade-off. Without adaptive rendering, users complain of poor performance or sluggishness."
 > — SGI Indigo Magic (1996), pp. 266–267
@@ -693,7 +693,6 @@ Hildon 2.2 / Maemo (2009) adds a rule for audio clicks: play them only on intera
 IBM CUA (1993) starts from the user's assumption that what is on screen is current.
 Where the implementation cannot guarantee that, for instance because of a network delay, the design should give the user a visible way to refresh.
 The same section says that when mail notification cannot be immediate, the user may also need a way to see where an item is in transit.
-Refresh in this account is a deliberate bridge between what users expect and what the system can deliver.
 
 > "To bridge the gap between a user's expectations and what a programmer can deliver, a designer's model can include a way for a user to manually refresh the display of information."
 > — IBM CUA (1993), p. 48
@@ -724,7 +723,7 @@ Both are interesting as the frank version of a motive that later guides leave un
 ### A system setting for declaring yourself a Unix expert
 The system parameters listed in NeXTstep Concepts (1990) mix timing values with period detail.
 Alongside the scroller button delay, there is a browser scroll speed from 0 to 100 with a default of 50, a printing resolution of 300 or 400 dpi, a choice of alerts as panels, voice or both, and a switch that hides Unix system files unless the user declares themselves a Unix expert.
-The list is worth a look because it shows that human-factors timings were ordinary user-tunable settings, stored next to the printer resolution.
+The list shows that human-factors timings were ordinary user-tunable settings, stored next to the printer resolution.
 
 > "The value for the ScrollerButtonDelay parameter specifies how many seconds the user must hold down the mouse button to make a scroll button repeat."
 > — NeXTstep Concepts (1990), pp. 599–600

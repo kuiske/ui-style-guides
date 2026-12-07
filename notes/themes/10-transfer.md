@@ -1071,7 +1071,7 @@ The feature is long gone, but the reasoning is the one behind every read-only sy
 
 CUA has a Create choice, on Alt+Insert, that makes a new object similar to the selected one and places it on the clipboard for the user to paste somewhere.
 It is a duplicate-as-template command that overwrites whatever the user had copied.
-It is interesting as a sign of how far CUA was willing to stretch the clipboard: a command for making things, routed through the mechanism for moving them.
+This shows how far CUA was willing to stretch the clipboard: a command for making things, routed through the mechanism for moving them.
 
 > "Creates a new object, similar to the selected object, and places it on the clipboard."
 > — IBM CUA (1993), pp. 316–317, 344, 376–377

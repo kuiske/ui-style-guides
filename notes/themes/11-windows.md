@@ -1790,9 +1790,7 @@ The same pages have a tidy answer for long icon labels: the label is as wide as 
 
 ### A Newton slip that overhung its parent got no pen input
 
-Newton's rule that an auxiliary view must stay inside its parent was not a matter of taste.
-Outside the parent's bounds the system drew the view unreliably and delivered no pen input to it.
-It is a clear case of a platform limit turning into a layout guideline.
+Newton required auxiliary views to stay inside their parent because, outside the parent's bounds, the system drew them unreliably and delivered no pen input to them.
 
 > "If an auxiliary view hangs outside its parent view, the Newton system draws and refreshes the auxiliary view unpredictably."
 > — Newton 2.0 UI Guidelines (1996), pp. 75-76
@@ -1856,8 +1854,7 @@ The second is still sound practice for anything that draws window chrome.
 
 The 1999 Windows guide, advising on applications with Web-style navigation, says a page should fit in one maximised window, and that if something must scroll it should be a list embedded in the page.
 It recommends designing for 640x480 to reach the largest audience, although most users by then had 800x600.
-Long scrolling pages won, so the rule is dated.
-The usability finding it cites is the part worth remembering.
+Long scrolling pages won, so the rule is dated, though the usability finding it cites still holds.
 
 > "Usability studies have shown that users have difficulty reading and retaining information in documents that require extensive scrolling, or they may not see content located outside the current view."
 > — Windows User Experience (1999), p. 282

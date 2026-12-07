@@ -521,7 +521,7 @@ Macintosh HIG (1995) is relaxed enough to admit that a trash can does not usuall
 GNOME HIG 2.0 (2004) draws a line the others do not: a metaphor must not import the physical limits of the object, and it must not be pushed past the object's natural use either.
 A folder that holds more than a real one is fine.
 A wastebasket that does a second, unrelated job is not.
-The example it forbids, ejecting a disk by way of the wastebasket, was the Macintosh's own convention, and GNOME rejects it as a matter of principle and not of taste.
+The example it forbids, ejecting a disk by way of the wastebasket, was the Macintosh's own convention, and GNOME rejects it on principle.
 Today: macOS kept the gesture but changes the Trash icon to an eject symbol while a disk is being dragged.
 
 > "On the other hand, a waste basket should not be used for anything other than holding discarded files. It should not be used, for example, to eject a removable disk such as a floppy or CD."
@@ -663,7 +663,6 @@ A toggled menu item with a checkmark must not be the only place where a setting 
 ### If you cannot be polite to people, work with someone who can
 Apple II HIG (1985) ranks a caring, polite and respectful attitude as the most important quality of a program after competent design, and treats it as a matter of who is on the team.
 A programmer without those social skills is advised to pair with a good communicator.
-It is advice about staffing as much as about design.
 
 > "If you, in your personal and professional life, do not have to skills to be caring, polite, and respectful with people around you--and many great programmers do not--you probably should not be designing human interfaces."
 > — Apple II HIG (1985), p. 23
@@ -689,7 +688,7 @@ Palm OS (2003) builds the admission into its method: each chapter shows which bu
 ### A guideline may be broken once you know why it is there
 Palm OS (2003) states three conditions for breaking a rule: you know its reason, you have weighed every factor, and you believe the break serves users better than compliance would.
 Windows 95 (1995) ends its checklist appendix with the same reservation and asks that a design which must depart from the guidelines still follow their principles and spirit.
-Both treat the rationale, not the rule, as the thing to be learned.
+Both ask designers to learn the rationale behind a rule.
 
 > "A guideline can be broken, but you should do so only after you know why it is there, you have considered all factors involved, and you believe that breaking the guideline is more beneficial to your users than following it would be."
 > — Palm OS UI Guidelines (2003), p. 9

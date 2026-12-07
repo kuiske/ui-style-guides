@@ -1617,8 +1617,7 @@ On NeXT both mouse buttons did the same thing unless the user chose to give one 
 Views hardly ever handled the event themselves.
 An unhandled right mouse event passed up to the window, which handed it to the menu.
 A right-click never changed the active application, the key window or the selection.
-It is interesting because the second button was a way to save a trip to the menu and had nothing to do with the object under the pointer.
-The context menu the other platforms settled on is a different idea.
+The second button saved a trip to the menu and had nothing to do with the object under the pointer; the context menu other platforms settled on is a different idea.
 
 > "In the user interface, these events are reserved for bringing a copy of the main menu to the cursor."
 > — NeXTstep Concepts (1990), p. 343
@@ -1631,8 +1630,7 @@ On a two-button mouse, CUA's default was button 1 to select and button 2 to drag
 A one-button mouse got the menu on Alt+click and a three-button mouse on the third button.
 A drag moved by default, and Shift and Ctrl overrode that to copy or create.
 Ctrl+Shift made a "reflection", and Alt with the manipulation button was reserved for future releases.
-The layout is dated, but it is worth noticing what it bought.
-With dragging on its own button, a drag cannot be mistaken for a selection sweep, which leaves the rules in "Telling a click from a drag" above with less to do.
+The layout is dated, though putting dragging on its own button meant a drag could not be mistaken for a selection sweep, which leaves the rules in "Telling a click from a drag" above with less to do.
 
 > "A mouse button is mapped to one of three functions: selection, manipulation, and displaying a pop-up menu."
 > — IBM CUA (1993), pp. 350-355
@@ -1645,7 +1643,7 @@ Motif gave the middle button, BTransfer, to moving and copying.
 It also did "quick copy" through a secondary selection, made with Alt held: press, move, release, with Control and Shift at the release choosing among copy, move and link.
 CDE records the retreat.
 Dragging was added to the first button so that CDE would match Windows and OS/2, and users were allowed to turn the middle button into an Adjust button for extending selections, so applications had to look up the user's mapping before interpreting a click.
-It is interesting as the moment a platform gave up a distinctive input model in order to behave like its neighbours.
+This was the moment a platform gave up a distinctive input model in order to behave like its neighbours.
 
 > "BSelect has been modified to support drag and drop in addition to BTransfer, which has been used historically for Transfer operations in Motif."
 > — CDE Style Guide (1996), pp. 34, 58-59
@@ -1670,7 +1668,7 @@ The 1999 Windows guide documents "Web-style" selection as a regular selection te
 Resting the pointer on an object for longer than a system time-out selects it.
 With single-click activation switched on, the whole mouse vocabulary moves down one step, and dragging stays as it was.
 The guide required visual feedback and the system selection sound, and told applications to check the user's setting before assuming it.
-It is interesting as a borrowing from the web that kept selection alive on a single-click desktop, and as a time when selecting by dwelling was a mainstream feature.
+This borrowed from the web to keep selection alive on a single-click desktop, at a time when selecting by dwelling was a mainstream feature.
 
 > "If the user selects single-click activation, then use hover (pointer held for time-out) for click operations and click for double-click operations. Drag-and-drop operations remain unaffected."
 > — Windows User Experience (1999), pp. 535-536
@@ -1684,8 +1682,7 @@ Today: File Explorer's folder options still offer "Single-click to open an item 
 Motif lets the buttons in a panel carry a second action reached by double-clicking them.
 The expert action should be of the same kind across the panel and should include the button's ordinary action in a wider form.
 While the focus is on such a button the dialog has no default action, to keep the two from being confused.
-It is interesting as an expert layer hidden on ordinary push buttons, with nothing on screen to show it is there.
-The guide's own safeguard was that the expert action may only duplicate something reachable another way.
+This put an expert layer on ordinary push buttons with nothing on screen to show it was there, though the guide's own safeguard was that the expert action could only duplicate something reachable another way.
 
 > "The expert action should include the regular action of the component in a more global manner."
 > — OSF/Motif Style Guide 1.2 (1993), p. 204

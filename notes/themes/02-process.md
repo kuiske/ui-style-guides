@@ -153,7 +153,7 @@ The 1995 Windows guide states the general point: less intervention usually yield
 Two techniques turn a stuck moment into a record.
 The Newton guide has the facilitator explain that they cannot help, because that mimics real use, and then request that participants ask their questions anyway so each one is captured; the answers come after the session.
 The Windows guides cover the case where help is unavoidable: start with a general hint, move to specific advice only if that fails, and log how many hints were needed, of what kind, and what search patterns the participant used.
-The hint count then serves as a rough measure of how hard the task was.
+The hint count then gives a rough measure of how hard the task was.
 
 > "Even though I won't be able to answer your questions, please ask them anyway. It's very important that I capture all your questions and comments."
 > — Newton 2.0 UI Guidelines (1996), p. 41
@@ -604,8 +604,7 @@ Brainstorm every feature the app could have.
 Define the audience by a few concrete traits that set it apart.
 Filter the feature list through that audience; if only a few features survive, that is the intended result.
 Then write one sentence joining purpose and audience, and use it for the rest of the project to judge every proposed feature, control, tone of voice and choice of term.
-Features that fail the test are not thrown away.
-They are set aside as the possible start of a different app.
+Features that fail the test are set aside as the possible start of a different app.
 
 > "A shopping list creation tool for thrifty people who love to cook." — iOS HIG (2011), pp. 25–27
 
@@ -779,7 +778,7 @@ The implication is that a control which looks standard and behaves differently i
 ### Put a writer on the design team
 
 Apple's 1987 guide says the words in an interface must be direct and unambiguous and must tell users what options they have.
-It treats this as a staffing matter and not a style matter.
+It treats this as a staffing matter.
 Today: the role now exists under names such as UX writer and content designer.
 
 > "Whenever words are involved, the design team should include a skilled writer."

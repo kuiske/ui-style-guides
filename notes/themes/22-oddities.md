@@ -1,6 +1,6 @@
 # 22. Period curiosities
 
-This chapter holds what fit nowhere else: glossary definitions written for people who had never used a mouse, reading lists, admissions of what the guides got wrong, and the numbers of long-gone hardware.
+Glossary definitions written for people who had never used a mouse, reading lists, admissions of what the guides got wrong, and the numbers of long-gone hardware fit nowhere else in the earlier chapters.
 Some of it is plain period charm.
 A fair amount turned out to be early: an embedded web view used as a supplement rather than the main interface (1999), finger-sized buttons on a stylus device (2004), and a telephone guide that predicted calling people by name instead of number (2003).
 There are also small mechanisms nobody adopted, such as hatching over an object that is open in another window, or shortcut numbers that stay put when a menu item is hidden.

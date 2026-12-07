@@ -141,7 +141,7 @@ The guide's alternative is to tell the user where the setting can be changed.
 ### "Press any key" made over 80% of new users ask which key
 This is a user-test figure from 1985.
 New users believed some keys were dangerous, and on the Apple II they were right (Reset, Control).
-The guide's rule is that a prompt should say what will happen next, not only "Press Return to continue", and that quietly accepting other keys is fine.
+The guide's rule is that a prompt should say what will happen next, not only "Press Return to continue", and that silently accepting other keys is fine.
 It also rejects the alternative of a timed delay in place of a keypress as insulting and hard to time.
 
 > "new users panic when asked to press any key. Over 80% of them will turn around and say, 'but what key should I press?'" — Apple II HIG (1985), p. 70
@@ -1130,7 +1130,7 @@ The cost of asking early is stated as two things: annoyance, and worse feedback.
 
 ### OPEN LOOK made a Notice one size larger than the window it came from
 OPEN LOOK windows had scaling sizes, and a Notice was to appear one size up from its parent so that it stood out; at the largest size it stayed the same.
-It is interesting as an attempt to signal interruption with scale, where later systems dim the background.
+It signals interruption with scale, where later systems dim the background.
 
 > "display the Notice in one scaling size larger than the window that originated the Notice."
 > — OPEN LOOK Style Guidelines (1990), p. 157
@@ -1141,7 +1141,7 @@ It is interesting as an attempt to signal interruption with scale, where later s
 In CUA's worked example of a car dealership application, the designers compared two ways to flag a bad ID number or state: change the field's background or contrast at once, or show a message window containing an editable field and the buttons "Change number", "Don't change" and "Help".
 They chose the window.
 Practice has since gone the other way, toward inline feedback, and the same book elsewhere asks for field messages to be modeless.
-The passage is worth keeping because it states the trade-off between being noticed and interrupting, which is usually decided without being stated.
+The passage states the trade-off between being noticed and interrupting, which is usually decided without being stated.
 
 > "We decided the first method might be too subtle for our intended users, so we settled on the message window."
 > — IBM CUA (1993), p. 174
@@ -1177,7 +1177,7 @@ The Windows rule sits in the same passage as the ban on anthropomorphism and the
 ### The stop-hand icon came with a warning about offence
 The 1995 Macintosh guide notes that its alert icons should be replaced in places where the open-hand Stop symbol is offensive.
 Mac OS 8 still used the open hand for Stop, a triangle for Caution and a talking face for Note.
-It is a reminder that the standard alert icons were never culturally neutral.
+The standard alert icons were never culturally neutral.
 
 **Sources:** Macintosh HIG (1995) pp. 194-196; Mac OS 8 HIG (1997) pp. 61-64
 

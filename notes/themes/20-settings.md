@@ -237,14 +237,9 @@ Today: the same question is asked by every application that wants to become the 
 
 ### Eight tests for whether a setting deserves its own Control Panel icon
 Windows User Experience (1999) gives a checklist for adding an object to Control Panel.
-The setting must concern a Windows system component and not one application.
-It must be aimed at users, not administrators.
-It must need manual interaction.
-It must need high visibility and be pervasive.
-It must not fit as an extension of an existing panel.
-It must not be there for the sake of product support.
-And it must be something users want to change, not a display of status.
-The name should be generic, like "Mouse" or "Regional Options", and never a technology or product name.
+The setting must concern a Windows system component and not a single application, be aimed at users and not administrators, and require manual interaction.
+It also needs high visibility and broad use, must not fit as an extension of an existing panel, and cannot exist just for product support.
+Finally, it must be something users want to change, not a display of status, with a generic name like "Mouse" or "Regional Options" instead of a technology or product name.
 Mac OS 8 HIG (1997) draws a similar boundary for its control panels: they are for system-wide, invisible or hardware settings, and per-application configuration stays in the application.
 
 > "Extending the existing CPLs, instead of adding new ones, results in a simpler experience for users."
