@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import Timeline from '../components/Timeline.astro';
+import { getChapters, url } from '../lib/chapters';
+import { books } from '../lib/books.mjs';
+
+const chapters = await getChapters();
+const total = chapters.reduce((n, c) => n + c.entries.length, 0);
+const disagreements = chapters.reduce((n, c) => n + c.entries.filter((e) => e.title.startsWith('Disagreement')).length, 0);
+const ch = (slug: string) => chapters.find((c) => c.slug === slug)!;
+const link = (slug: string) => ({ href: url(`${slug}/`), title: ch(slug).title });
+
+const finds = [
+  { lead: 'Confirmations are habits.', text: 'The Apple II guide (1985) stops option lists from wrapping so a habitual key cannot reach the dangerous choice, and dismisses rare dangerous alerts with Space so that a habitual Return fails. Windows 95 empties the input queue before a critical alert.', in: ['messages'] },
+  { lead: 'Confirm only what is expensive to redo.', text: 'GNOME confirms an action only if it would take more than about 30 seconds to put right.', in: ['messages'] },
+  { lead: 'Cancel must be honest.', text: 'From the Amiga guide (1991) on, a button may say Cancel only if cancelling leaves nothing behind. Otherwise it says Stop or Close.', in: ['time', 'dialogs'] },
+  { lead: 'A button never changes what it does.', text: 'Seven guides forbid a Pause/Resume or Reload/Stop button: people click a familiar spot without checking its state, a dimmed second button shows what is possible, and a toggling button invites a race between the click and the change.', in: ['controls'] },
+  { lead: 'The default must protect someone who never saw the dialog.', text: 'On Palm handhelds a hardware key fires the default button of an open modal form.', in: ['dialogs'] },
+  { lead: 'The “cup of tea” test.', text: 'Nokia forbids previewing changes live behind a dialog. A user who leaves it open and comes back will be surprised when the screen reverts.', in: ['dialogs'] },
+  { lead: 'The ellipsis means “more input needed”,', text: 'not “a window opens”. The guides then split over whether a command that always asks for confirmation gets one.', in: ['menus'] },
+  { lead: 'Submenu delays.', text: 'Apple (1987) described the two timers that let the pointer cut diagonally into a submenu without it closing.', in: ['menus'] },
+  { lead: 'Two push buttons read backwards.', text: 'Palm found that with only two, some users take the highlighted button to be the unselected one.', in: ['controls'] },
+  { lead: 'Why Z, X, C and V.', text: 'They are the first four keys of the bottom row. The Apple II guide wanted the letters changed on other keyboard layouts so the positions would hold. Palm moved Paste to P because a handwritten V looks like a U.', in: ['keyboard'] },
+  { lead: 'Keep a line of the previous page.', text: 'Sixteen guides say scrolling by a page must leave one line of the old page in view.', in: ['windows'] },
+  { lead: 'Felt time is not clock time.', text: 'The Apple II guide tells the story of slow elevators fixed with mirrors. The Finder waits four seconds before reporting on a Find but eight before reporting on Empty Trash.', in: ['time'] },
+  { lead: 'Design in black and white first.', text: 'Colour reinforces. Red draws the eye, so colouring dangerous commands red makes them more likely to be chosen.', in: ['visual'] },
+  { lead: 'A handheld is used “more like a watch”.', text: 'Palm’s test: the user must be able to keep up with someone on the telephone.', in: ['mobile'] },
+  { lead: 'Defaults are the design.', text: 'The Amiga guide (1991) notes that most people never change them.', in: ['settings'] },
+  { lead: 'Honest guides.', text: 'Lisa, Apple, Commodore and Microsoft each admit that their own software does not follow the book.', in: ['first-principles', 'oddities'] },
+];
+---
+<Base current="contents">
+  <div class="prose">
+    <h1>Notes on interface guidelines, <span class="nowrap">1983–2015</span></h1>
+    <p class="lede">
+      What {books.length} platform interface guidelines, from Apple’s Lisa to BlackBerry 10, said about menus, dialogs,
+      keyboards, errors, windows and the rest: the reasons behind conventions that survive, mechanisms that did not,
+      and the places where careful people disagreed.
+    </p>
+    <p>
+      There are {total.toLocaleString('en')} entries in {chapters.length} chapters. Each names the guides it draws on,
+      quotes them where the wording matters, and gives page numbers. The {disagreements} entries where the guides took
+      opposite positions are collected on the <a href={url('disagreements/')}>disagreements page</a>, and every guide
+      has a <a href={url('books/')}>page listing the entries that cite it</a>.
+    </p>
+    <Timeline caption="Each square is one guide, placed by year of publication. Select one to see the entries that cite it." />
+
+    <h2>Chapters</h2>
+    <table class="contents">
+      <thead>
+        <tr><th scope="col">No.</th><th scope="col">Chapter</th><th scope="col" class="n">Entries</th></tr>
+      </thead>
+      <tbody>
+        {chapters.map((c) => (
+          <tr>
+            <td class="n">{c.number}</td>
+            <td><a href={url(`${c.slug}/`)}>{c.title}</a><br /><span class="summary">{c.summary}</span></td>
+            <td class="n">{c.entries.length}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <h2>A sample of what is in here</h2>
+    <ul class="finds">
+      {finds.map((f) => (
+        <li>
+          <strong>{f.lead}</strong> {f.text}{' '}
+          <span class="where">
+            See{' '}
+            {f.in.map((s, i) => (
+              <>{i > 0 && ' and '}<a href={link(s).href}>{link(s).title}</a></>
+            ))}.
+          </span>
+        </li>
+      ))}
+    </ul>
+
+    <h2>About the quotations</h2>
+    <p>
+      Every quotation was checked against the text of the guide it comes from. Where a passage could not be checked,
+      it is paraphrased and not quoted. Page numbers refer to the PDF editions the notes were made from, and may differ
+      from other printings.
+    </p>
+  </div>
+</Base>

@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { getChapters, url } from '../lib/chapters';
+
+const chapters = await getChapters();
+const groups = chapters
+  .map((c) => ({ c, items: c.entries.filter((e) => e.title.startsWith('Disagreement')) }))
+  .filter((g) => g.items.length);
+const count = groups.reduce((n, g) => n + g.items.length, 0);
+const question = (t: string) => t.replace(/^Disagreement:\s*/, '');
+---
+<Base title="Disagreements" current="disagreements">
+  <div class="prose">
+    <h1>Disagreements</h1>
+    <p class="lede">
+      The {count} questions on which the guides took opposite positions. Each entry sets out who said what and why.
+    </p>
+    {groups.map(({ c, items }) => (
+      <section>
+        <h2><a href={url(`${c.slug}/`)}>{c.title}</a></h2>
+        <ul class="entry-list">
+          {items.map((e) => <li><a href={url(`${c.slug}/#${e.slug}`)}>{question(e.title)}</a></li>)}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

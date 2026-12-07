@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getChapters, url } from '../../lib/chapters';
+import { books, familyByKey } from '../../lib/books.mjs';
+
+export function getStaticPaths() {
+  return books.map((book, i) => ({ params: { slug: book.slug }, props: { i } }));
+}
+const { i } = Astro.props;
+const book = books[i];
+const prev = books[i - 1];
+const next = books[i + 1];
+const chapters = await getChapters();
+const groups = chapters
+  .map((c) => ({ c, items: c.entries.filter((e) => e.books.includes(book.short)) }))
+  .filter((g) => g.items.length);
+const count = groups.reduce((n, g) => n + g.items.length, 0);
+---
+<Base title={book.title} current="books">
+  <div class="prose">
+    <h1>{book.title}</h1>
+    <p class="lede">{book.year}, {book.platform} <span class="family">(<span class={`swatch fam-${book.family}`}></span>{familyByKey.get(book.family).label})</span>. Cited in {count} {count === 1 ? 'entry' : 'entries'} across {groups.length} {groups.length === 1 ? 'chapter' : 'chapters'}.</p>
+    {groups.map(({ c, items }) => (
+      <section>
+        <h2><a href={url(`${c.slug}/`)}>{c.title}</a></h2>
+        <ul class="entry-list">
+          {items.map((e) => (
+            <li><a href={url(`${c.slug}/#${e.slug}`)}>{e.title.startsWith('Disagreement:') ? <><span class="label">Disagreement:</span>{e.title.slice(13)}</> : e.title}</a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <nav class="pager" aria-label="Previous and next guide">
+    {prev ? <a rel="prev" href={url(`books/${prev.slug}/`)}><span>Previous</span> {prev.title} ({prev.year})</a> : <span />}
+    {next && <a rel="next" href={url(`books/${next.slug}/`)}><span>Next</span> {next.title} ({next.year})</a>}
+  </nav>
+</Base>

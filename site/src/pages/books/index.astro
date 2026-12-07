@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Timeline from '../../components/Timeline.astro';
+import { getChapters, url } from '../../lib/chapters';
+import { books } from '../../lib/books.mjs';
+
+const chapters = await getChapters();
+const cites = (short: string) => chapters.reduce((n, c) => n + c.entries.filter((e) => e.books.includes(short)).length, 0);
+---
+<Base title="Books" current="books">
+  <div class="prose">
+    <h1>Books</h1>
+    <p class="lede">The {books.length} guides, in order of publication, with the number of entries that cite each.</p>
+    <Timeline />
+    <table class="books contents">
+      <thead>
+        <tr><th scope="col">Year</th><th scope="col">Guide and platform</th><th scope="col" class="n">Entries</th></tr>
+      </thead>
+      <tbody>
+        {books.map((b) => (
+          <tr>
+            <td class="n">{b.year}</td>
+            <td><a class={`book fam-${b.family}`} href={url(`books/${b.slug}/`)}>{b.title}</a><br /><span class="summary">{b.platform}</span></td>
+            <td class="n">{cites(b.short)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Base>

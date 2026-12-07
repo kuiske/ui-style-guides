@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getChapters, url } from '../lib/chapters';
+
+export async function getStaticPaths() {
+  const chapters = await getChapters();
+  return chapters.map((c, i) => ({
+    params: { chapter: c.slug },
+    props: { index: i },
+  }));
+}
+const chapters = await getChapters();
+const { index } = Astro.props;
+const chapter = chapters[index];
+const prev = chapters[index - 1];
+const next = chapters[index + 1];
+const { Content } = await render(chapter.entry);
+---
+<Base title={chapter.title} current={chapter.slug} sidebar>
+  <article class="prose">
+    <h1><span class="num">{chapter.number}.</span> {chapter.title}</h1>
+    <nav class="toc" aria-label="Sections in this chapter">
+      <h2>Sections</h2>
+      <ul>
+        {chapter.sections.map((s) => <li><a href={`#${s.slug}`}>{s.text}</a></li>)}
+      </ul>
+    </nav>
+    <Content />
+  </article>
+  <nav class="pager" aria-label="Previous and next chapter">
+    {prev ? <a rel="prev" href={url(`${prev.slug}/`)}><span>Previous</span> {prev.title}</a> : <span />}
+    {next && <a rel="next" href={url(`${next.slug}/`)}><span>Next</span> {next.title}</a>}
+  </nav>
+</Base>

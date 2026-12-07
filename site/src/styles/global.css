@@ -1,0 +1,292 @@
+/* Black and white first. Blue marks links, focus and where you are. The other
+   hues mark platform families, and always sit beside the guide's name. The
+   texture is the 1-bit dither of the desktops these guides describe. */
+:root {
+  color-scheme: light dark;
+  --text: light-dark(#161616, #e8e8e8);
+  --muted: light-dark(#4d4d4d, #b4b4b4);
+  --bg: light-dark(#ffffff, #141414);
+  --rule: light-dark(#d4d4d4, #3a3a3a);
+  --link: light-dark(#1747a6, #8ab4f8);
+  --visited: light-dark(#5f2f8f, #c5a3f0);
+  --focus: light-dark(#1747a6, #8ab4f8);
+  --accent: light-dark(#2b5797, #9bb8e8);
+  --tint: light-dark(#f2f5fa, #1a1e26);
+  --tint-rule: light-dark(#a9bddd, #3f5478);
+  --rule-strong: light-dark(#9a9a9a, #5c5c5c);
+  --bar: light-dark(#1f3a68, #1d2b45);
+  --bar-text: light-dark(#ffffff, #e8eefa);
+  --measure: 40rem;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font-family: var(--font-text);
+  font-size: 112.5%;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body { margin: 0; }
+
+/* Everything that is not running text is set in the UI face. */
+header.site, .chapters, .pager, .toc, th, .prose h1, .prose h2, .prose h3,
+.prose p.sources, .contents .summary, .finds .where, .skip {
+  font-family: var(--font-ui);
+}
+
+::selection { background: light-dark(#cddcf3, #2c3d5c); }
+
+a { color: var(--link); text-underline-offset: 0.15em; }
+a:visited { color: var(--visited); }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.skip {
+  position: absolute;
+  left: 0.5rem;
+  top: -3rem;
+  padding: 0.4rem 0.7rem;
+  background: var(--bg);
+}
+.skip:focus { top: 0.5rem; }
+
+/* Header: the same place on every page. */
+header.site {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding: 0.9rem 1.25rem;
+  position: relative;
+  margin-bottom: 12px;
+  background: var(--bar);
+  color: var(--bar-text);
+}
+/* The title bar dissolves into the page in three ordered-dither rows,
+   75%, 50% and 25%, in 2px pixels. */
+header.site::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 12px;
+  pointer-events: none;
+  background:
+    conic-gradient(transparent 0 25%, var(--bar) 0) 0 0 / 4px 4px repeat-x,
+    conic-gradient(transparent 0 25%, var(--bar) 0 50%, transparent 0 75%, var(--bar) 0) 0 4px / 4px 4px repeat-x,
+    conic-gradient(var(--bar) 0 25%, transparent 0) 0 8px / 4px 4px repeat-x;
+}
+header.site :focus-visible { outline-color: var(--bar-text); }
+.site-name, .site-name:visited { font-weight: 600; color: var(--bar-text); text-decoration: none; }
+header.site ul { display: flex; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+header.site nav a, header.site nav a:visited { color: var(--bar-text); }
+header.site nav a[aria-current='page'] { font-weight: 600; text-decoration-thickness: 2px; }
+
+/* Layout */
+.page { padding: 1.5rem 1.25rem 4rem; }
+.page main { max-width: var(--measure); margin: 0 auto; }
+
+.chapters h2 { font-size: 0.95rem; margin: 0 0 0.5rem; }
+.chapters ol { margin: 0; padding-left: 1.6rem; font-size: 0.92rem; }
+.chapters li { margin: 0.2rem 0; }
+.chapters li::marker { font-family: var(--font-text); font-variant-numeric: tabular-nums; color: var(--muted); }
+.chapters a { color: var(--text); }
+.chapters a[aria-current='page'] { font-weight: 700; color: var(--accent); }
+
+@media (min-width: 62rem) {
+  .page.with-sidebar {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, var(--measure));
+    justify-content: center;
+    gap: 3rem;
+  }
+  .page.with-sidebar main { grid-column: 2; grid-row: 1; margin: 0; }
+  .page.with-sidebar .chapters {
+    grid-column: 1;
+    grid-row: 1;
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+  }
+}
+@media (max-width: 61.99rem) {
+  .chapters { max-width: var(--measure); margin: 3rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+}
+
+/* Reading text */
+.nowrap { white-space: nowrap; }
+.prose h1 { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.3rem); line-height: 1.15; font-weight: 750; letter-spacing: -0.01em; margin: 0.5rem 0 1rem; }
+.prose h1 .num { color: var(--accent); font-weight: 500; }
+.prose h2 {
+  font-size: 1.45rem;
+  line-height: 1.25;
+  font-weight: 700;
+  margin: 3rem 0 1rem;
+  padding-top: 1.25rem;
+}
+/* Section rules are a two-pixel checkerboard rather than a hairline. */
+.prose h2, .pager {
+  background: repeating-conic-gradient(var(--rule-strong) 0 25%, transparent 0 50%) 0 0 / 4px 4px repeat-x;
+}
+.prose h3 { font-size: 1.12rem; line-height: 1.35; font-weight: 700; margin: 2.25rem 0 0.5rem; }
+.label { color: var(--accent); }
+.prose p, .prose ul, .prose ol { margin: 0 0 1rem; }
+.prose .lede { font-size: 1.15rem; }
+.prose h2 a, .prose h2 a:visited { color: var(--text); }
+:target { scroll-margin-top: 1rem; }
+
+.prose blockquote {
+  margin: 0 0 1rem;
+  padding: 0.6rem 1rem;
+  border-left: 4px solid var(--fam, var(--tint-rule));
+  background: color-mix(in oklab, var(--fam, var(--tint-rule)) 9%, var(--bg));
+}
+.prose blockquote p { margin: 0; }
+/* Hang the opening quotation marks into the padding so the first letters
+   align with the rest of the quotation. Widths are the advance widths of
+   Source Serif 4's “ (0.415em) and ‘ (0.212em). Browsers that support
+   hanging-punctuation do it natively, so the manual offset is skipped there. */
+@supports (hanging-punctuation: first) {
+  .prose blockquote p { hanging-punctuation: first; }
+}
+@supports not (hanging-punctuation: first) {
+  .prose blockquote .hang-1 { margin-left: -0.415em; }
+  .prose blockquote .hang-2 { margin-left: -0.627em; }
+}
+
+.prose p.sources { font-size: 0.85rem; color: var(--muted); margin-bottom: 0; }
+.prose p.sources a { color: inherit; }
+/* The swatch is an inline (not inline-block) box, so a line can never break
+   between it and the guide's name. */
+.swatch, a.book::before {
+  content: '\2060';
+  padding-left: 0.6em;
+  margin-right: 0.3em;
+  background: linear-gradient(var(--fam), var(--fam)) 0 55% / 0.6em 0.6em no-repeat;
+}
+a.book::before { text-decoration: none; }
+
+/* Platform families. Hues from a validated categorical palette, each with its
+   own fill pattern so the families stay apart without colour. */
+.fam-apple    { --fam: light-dark(#6a4ce2, #9887ef); }
+.fam-next     { --fam: light-dark(#e2649a, #e24d8b); }
+.fam-pc       { --fam: light-dark(#f47230, #e76624); }
+.fam-unix     { --fam: light-dark(#008a17, #0aac23); }
+.fam-amiga    { --fam: light-dark(#00b894, #00a888); }
+.fam-handheld { --fam: light-dark(#d99500, #d28e05); }
+.pattern { box-shadow: inset 0 0 0 1.5px var(--fam); }
+.pattern.fam-apple    { background: var(--fam); }
+.pattern.fam-next     { background: repeating-conic-gradient(var(--fam) 0 25%, transparent 0 50%) 0 0 / 4px 4px; }
+.pattern.fam-pc       { background: repeating-linear-gradient(var(--fam) 0 2px, transparent 0 4px); }
+.pattern.fam-unix     { background: repeating-linear-gradient(90deg, var(--fam) 0 2px, transparent 0 4px); }
+.pattern.fam-amiga    { background: repeating-linear-gradient(45deg, var(--fam) 0 2px, transparent 0 4.2px); }
+.pattern.fam-handheld { background: conic-gradient(var(--fam) 0 25%, transparent 0) 0 0 / 4px 4px; }
+
+/* The guides by year */
+.timeline { margin: 2rem 0 1rem; }
+.timeline .plot {
+  display: grid;
+  grid-template-columns: repeat(33, minmax(0, 1fr));
+  gap: 0 3px;
+  align-items: end;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+.timeline .year { display: flex; flex-direction: column-reverse; gap: 3px; }
+.timeline .g {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  max-width: 1.1rem;
+}
+.timeline .g:hover { outline: 2px solid var(--text); outline-offset: 1px; }
+.timeline .tip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 1;
+  padding: 0.2rem 0.45rem;
+  white-space: nowrap;
+  font: 0.8rem/1.3 var(--font-ui);
+  color: var(--bg);
+  background: var(--text);
+}
+.timeline .g:hover .tip, .timeline .g:focus-visible .tip { display: block; }
+.timeline .axis {
+  display: grid;
+  grid-template-columns: repeat(33, minmax(0, 1fr));
+  gap: 0 3px;
+  font: 0.8rem/1 var(--font-text);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.35rem;
+}
+.timeline .axis span { justify-self: start; white-space: nowrap; }
+.timeline .axis span:last-child { justify-self: end; }
+@media (max-width: 40rem) {
+  .timeline .plot, .timeline .axis { gap: 0 2px; }
+  .timeline .axis .minor { display: none; }
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.25rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font: 0.85rem/1.4 var(--font-ui);
+}
+.legend .pattern { display: inline-block; width: 0.9rem; height: 0.9rem; margin-right: 0.4rem; vertical-align: -0.1rem; }
+.timeline figcaption { font: 0.85rem/1.45 var(--font-ui); color: var(--muted); margin-top: 0.75rem; }
+
+.toc h2 { font-size: 1rem; background: none; padding: 0; margin: 0 0 0.4rem; }
+.toc ul { padding-left: 1.2rem; margin-bottom: 0; }
+.toc { margin: 0 0 1.5rem; }
+
+.entry-list li { margin: 0.3rem 0; }
+
+.finds li { margin-bottom: 0.75rem; }
+.finds .where { color: var(--muted); }
+
+/* Tables */
+table { border-collapse: collapse; width: 100%; margin: 0 0 1rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem 0.45rem 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 0.875rem; font-weight: 600; }
+.n { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0.9rem; }
+.family { white-space: nowrap; }
+td.family { font-size: 0.9rem; }
+.contents .summary { color: var(--muted); font-size: 0.9rem; }
+
+/* Previous / next */
+.pager {
+  max-width: var(--measure);
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 3rem 0 0;
+  padding-top: 1.25rem;
+}
+.pager a { max-width: 48%; }
+.pager a[rel='next'] { text-align: right; margin-left: auto; }
+.pager span { display: block; font-size: 0.85rem; color: var(--muted); }
+
+@media print {
+  header.site::after { display: none; }
+  header.site { background: none; color: inherit; }
+  header.site nav, .chapters, .pager, .skip, .toc { display: none; }
+  a { color: inherit; }
+  .prose h2 { break-after: avoid; }
+  .prose h3 { break-after: avoid; }
+}

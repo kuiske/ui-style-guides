@@ -1,0 +1,58 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import { getChapters, url } from '../lib/chapters';
+
+interface Props {
+  title?: string;
+  current?: 'contents' | 'disagreements' | 'books' | string;
+  sidebar?: boolean;
+}
+const { title, current, sidebar = false } = Astro.props;
+const site = 'Notes on interface guidelines, 1983–2015';
+const chapters = sidebar ? await getChapters() : [];
+const nav = [
+  { key: 'contents', href: url(), label: 'Contents' },
+  { key: 'disagreements', href: url('disagreements/'), label: 'Disagreements' },
+  { key: 'books', href: url('books/'), label: 'Books' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <Font cssVariable="--font-text" preload={[{ weight: '300 900', style: 'normal', subset: 'latin' }]} />
+    <Font cssVariable="--font-ui" preload={[{ weight: '400 800', style: 'normal', subset: 'latin' }]} />
+    <title>{title ? `${title} – ${site}` : site}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site">
+      <a class="site-name" href={url()}>{site}</a>
+      <nav aria-label="Site">
+        <ul>
+          {nav.map((n) => (
+            <li><a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+    <div class:list={['page', { 'with-sidebar': sidebar }]}>
+      <main id="main"><slot /></main>
+      {sidebar && (
+        <nav class="chapters" aria-label="Chapters">
+          <h2>Chapters</h2>
+          <ol>
+            {chapters.map((c) => (
+              <li value={c.number}>
+                <a href={url(`${c.slug}/`)} aria-current={current === c.slug ? 'page' : undefined}>{c.title}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+    </div>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+---
+import { books, families } from '../lib/books.mjs';
+import { url } from '../lib/chapters';
+
+interface Props { caption?: string }
+const { caption } = Astro.props;
+const first = 1983;
+const last = 2015;
+const years = Array.from({ length: last - first + 1 }, (_, i) => first + i);
+const ticks = [1983, 1990, 2000, 2010, 2015];
+const minor = new Set([1990, 2010]);
+---
+<figure class="timeline">
+  <div class="plot" role="list" aria-label="Guides by year of publication">
+    {years.map((y) => (
+      <div class="year" role="listitem">
+        {books.filter((b) => b.year === y).map((b) => (
+          <a class={`g pattern fam-${b.family}`} href={url(`books/${b.slug}/`)} aria-label={`${b.title}, ${b.year}`}>
+            <span class="tip" aria-hidden="true">{b.short}</span>
+          </a>
+        ))}
+      </div>
+    ))}
+  </div>
+  <div class="axis" aria-hidden="true">
+    {ticks.map((t) => <span class={minor.has(t) ? 'minor' : undefined} style={`grid-column: ${t - first + 1}`}>{t}</span>)}
+  </div>
+  <ul class="legend">
+    {families.map((f) => (
+      <li><span class={`pattern fam-${f.key}`}></span>{f.label} ({books.filter((b) => b.family === f.key).length})</li>
+    ))}
+  </ul>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
