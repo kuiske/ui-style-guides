@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/index-search.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
@@ -14,5 +14,8 @@
   "packageManager": "pnpm@12.23.0",
   "engines": {
     "node": ">=26"
+  },
+  "devDependencies": {
+    "pagefind": "1.6.0"
   }
 }

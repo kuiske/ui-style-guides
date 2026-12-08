@@ -1,0 +1,200 @@
+---
+import Base from '../layouts/Base.astro';
+import { getChapters } from '../lib/chapters';
+import { books } from '../lib/books.mjs';
+
+const chapters = await getChapters();
+const meta = {
+  books: books.map((b) => ({ short: b.short, family: b.family, slug: b.slug })),
+  chapters: chapters.map((c) => ({ slug: c.slug, title: c.title, number: c.number })),
+};
+---
+<Base title="Search" current="search">
+  <div class="prose">
+    <h1>Search</h1>
+    <form class="search-form" role="search">
+      <label for="q">Search the chapters and the reading notes</label>
+      <input type="search" id="q" name="q" autocomplete="off" spellcheck="false" />
+      <p class="search-hint">Every word must appear, in any form: <kbd>drag</kbd> also finds “dragging”. Put a phrase in quotes: <kbd>"default button"</kbd>.</p>
+    </form>
+    <noscript><p>Search needs JavaScript. The <a href="../">contents</a> list every chapter.</p></noscript>
+    <p class="search-status" aria-live="polite"></p>
+    <div class="search-results"></div>
+  </div>
+  <script type="application/json" id="search-meta" set:html={JSON.stringify(meta)} />
+</Base>
+
+<script>
+  type Meta = {
+    books: { short: string; family: string; slug: string }[];
+    chapters: { slug: string; title: string; number: number }[];
+  };
+  type Data = { url: string; excerpt: string; meta: Record<string, string> };
+  type Result = { id: string; data: () => Promise<Data> };
+  type Pagefind = {
+    init: () => Promise<void>;
+    search: (q: string, o?: object) => Promise<{ results: Result[] } | null>;
+    preload: (q: string, o?: object) => Promise<void>;
+  };
+
+  const base = import.meta.env.BASE_URL;
+  const meta: Meta = JSON.parse(document.getElementById('search-meta')!.textContent!);
+  const form = document.querySelector<HTMLFormElement>('.search-form')!;
+  const input = document.querySelector<HTMLInputElement>('#q')!;
+  const status = document.querySelector<HTMLElement>('.search-status')!;
+  const out = document.querySelector<HTMLElement>('.search-results')!;
+  const PAGE = 20;
+  let pagefind: Pagefind | undefined;
+  let generation = 0;
+
+  function el(tag: string, attrs: Record<string, string> = {}, ...kids: (Node | string)[]) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    n.append(...kids);
+    return n;
+  }
+
+  // Pagefind's excerpt is escaped text with <mark> around matches; keep only those marks.
+  function excerpt(html: string) {
+    const p = el('p', { class: 'snippet' });
+    const tpl = document.createElement('template');
+    // Join marks separated only by spaces, so a phrase is highlighted as one.
+    tpl.innerHTML = html.replace(/<\/mark>(\s+)<mark>/g, '$1');
+    for (const n of tpl.content.childNodes) {
+      p.append(n.nodeName === 'MARK' ? el('mark', {}, n.textContent ?? '') : (n.textContent ?? ''));
+    }
+    p.prepend('…');
+    p.append('…');
+    return p;
+  }
+
+  function bookLink(i: number) {
+    const b = meta.books[i];
+    return el('a', { class: `book fam-${b.family}`, href: `${base}books/${b.slug}/` }, b.short);
+  }
+
+  function entryNode(d: Data) {
+    const m = el('p', { class: 'result-meta' }, d.meta.chapter);
+    const bs = d.meta.books ? d.meta.books.split(',').map(Number) : [];
+    if (bs.length) {
+      m.append(' · ');
+      bs.slice(0, 3).forEach((b, i) => m.append(...(i ? [', '] : []), bookLink(b)));
+      if (bs.length > 3) m.append(` and ${bs.length - 3} more`);
+    }
+    return el('li', {}, el('a', { class: 'result-title', href: d.url }, d.meta.title), m, excerpt(d.excerpt));
+  }
+
+  function findNode(d: Data) {
+    const m = el('p', { class: 'result-meta' }, bookLink(Number(d.meta.books)), `, ${d.meta.page}`);
+    return el('li', {}, el('a', { class: 'result-title', href: d.url }, d.meta.title), m, excerpt(d.excerpt));
+  }
+
+  // Letters only, lower case, no accents.
+  const letters = (w: string) => w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+  // When a word is in no record at all, Pagefind falls back to matching its
+  // first letters ("zebra" finds a lone "z"). A real match has a form of one
+  // of the words searched for, highlighted or in the title: the two share at
+  // least four letters (or the whole of a shorter word) at the start.
+  function matchesQuery(d: Data, q: string) {
+    const words = q.split(/\s+/).map(letters).filter(Boolean);
+    // Highlighted words in the excerpt, and the title's words (titles are searched but never highlighted).
+    const marks = [
+      ...[...d.excerpt.matchAll(/<mark>(.*?)<\/mark>/g)].map((m) => letters(m[1])),
+      ...d.meta.title.split(/\s+/).map(letters),
+    ].filter(Boolean);
+    return words.some((w) =>
+      marks.some((m) => {
+        const need = Math.min(w.length, 4);
+        let n = 0;
+        while (n < w.length && n < m.length && w[n] === m[n]) n++;
+        return n >= need && m.length >= need;
+      }),
+    );
+  }
+
+  // A heading, the first results, and a button that loads more.
+  async function group(title: string, results: Result[], node: (d: Data) => HTMLElement, q: string) {
+    if (!results.length) return null;
+    // If even the best result is only a first-letter fallback, nothing really matched.
+    if (!matchesQuery(await results[0].data(), q)) return null;
+    const list = el('ol', { class: 'results' });
+    const more = el('button', { type: 'button', class: 'more' });
+    let shown = 0;
+    const showMore = async () => {
+      const next = await Promise.all(results.slice(shown, shown + PAGE).map((r) => r.data()));
+      const nodes = next.map(node);
+      list.append(...nodes);
+      shown += next.length;
+      more.hidden = shown >= results.length;
+      more.textContent = `Show ${Math.min(PAGE, results.length - shown)} more (${(results.length - shown).toLocaleString('en')} not shown)`;
+      return nodes[0];
+    };
+    more.addEventListener('click', async () => {
+      // Move focus to the first new result so keyboard users continue from there.
+      (await showMore())?.querySelector('a')?.focus();
+    });
+    await showMore();
+    return el('section', {}, el('h2', {}, title, el('span', { class: 'count' }, ` (${results.length.toLocaleString('en')})`)), list, more);
+  }
+
+  async function run() {
+    const q = input.value.trim();
+    const url = new URL(location.href);
+    q ? url.searchParams.set('q', q) : url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+    if (!pagefind) return;
+    const mine = ++generation;
+    if (q.length < 2) {
+      out.replaceChildren();
+      status.textContent = '';
+      return;
+    }
+    const [e, f] = await Promise.all([
+      pagefind.search(q, { filters: { type: 'entry' } }),
+      pagefind.search(q, { filters: { type: 'find' } }),
+    ]);
+    const entries = e?.results ?? [];
+    const finds = f?.results ?? [];
+    const groups = await Promise.all([
+      group('In the chapters', entries, entryNode, q),
+      group('In the reading notes', finds, findNode, q),
+    ]);
+    // A newer search has started while this one was loading; drop this one.
+    if (mine !== generation) return;
+    out.replaceChildren(...groups.filter((x): x is HTMLElement => !!x));
+    const entryCount = groups[0] ? entries.length : 0;
+    const findCount = groups[1] ? finds.length : 0;
+    const n = (k: number, one: string, many: string) => `${k.toLocaleString('en')} ${k === 1 ? one : many}`;
+    status.textContent =
+      entryCount || findCount
+        ? `${n(entryCount, 'chapter entry', 'chapter entries')} and ${n(findCount, 'find', 'finds')} from the reading.`
+        : 'Nothing matches every word. Try fewer words, or other forms of them.';
+  }
+
+  let timer: number | undefined;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(run, 150);
+    pagefind?.preload(input.value);
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    clearTimeout(timer);
+    run();
+  });
+
+  input.value = new URLSearchParams(location.search).get('q') ?? '';
+  // The index is made by `pnpm build`; under `astro dev` the last built one is served.
+  import(/* @vite-ignore */ `${base}pagefind/pagefind.js`)
+    .then(async (mod: Pagefind) => {
+      await mod.init();
+      pagefind = mod;
+      run();
+    })
+    .catch(() => {
+      status.textContent = import.meta.env.DEV
+        ? 'There is no search index yet. Run pnpm build once; after that, search works here with the index from the last build.'
+        : 'The search index could not be loaded. Reload the page to try again.';
+    });
+</script>

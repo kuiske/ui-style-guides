@@ -34,6 +34,8 @@ export interface Entry {
   slug: string;
   section: string;
   books: string[];
+  /** The entry's Markdown, from below its heading to the next heading. */
+  markdown: string;
 }
 
 export interface Chapter {
@@ -65,14 +67,25 @@ async function load(): Promise<Chapter[]> {
       const entries: Entry[] = [];
       let section = '';
       let sectionCount = 0;
+      // Lines below each entry's heading; section intros belong to no entry.
+      const own: string[][] = [];
+      let current: string[] | null = null;
       for (const line of body.split('\n')) {
-        if (line.startsWith('## ')) section = h2[sectionCount++].slug;
-        else if (line.startsWith('### ')) {
+        if (line.startsWith('# ')) continue;
+        if (line.startsWith('## ')) {
+          section = h2[sectionCount++].slug;
+          current = null;
+        } else if (line.startsWith('### ')) {
           const h = h3[entries.length];
-          entries.push({ title: h.text, slug: h.slug, section, books: [] });
-        } else if (line.startsWith('**Sources:**') && entries.length) {
-          entries[entries.length - 1].books = [...new Set(line.match(bookPattern) ?? [])];
-        }
+          entries.push({ title: h.text, slug: h.slug, section, books: [], markdown: '' });
+          own.push((current = []));
+        } else current?.push(line);
+      }
+      entries.forEach((e, i) => (e.markdown = own[i].join('\n').trim()));
+      // The Sources paragraph may run over several lines.
+      for (const e of entries) {
+        const sources = e.markdown.split(/\n\s*\n/).find((p) => p.trimStart().startsWith('**Sources:**')) ?? '';
+        e.books = [...new Set(sources.replace(/\s+/g, ' ').match(bookPattern) ?? [])];
       }
       return {
         entry,

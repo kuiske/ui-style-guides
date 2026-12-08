@@ -1,5 +1,6 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
+import { pagefindDev } from './src/lib/pagefind-dev.mjs';
 import { sourcesPlugin, dropTitlePlugin, disagreementLabelPlugin, quotesPlugin } from './src/lib/sources-plugin.mjs';
 
 // GitHub Pages serves the site from /<repo>/ unless it has a custom domain;
@@ -10,6 +11,7 @@ export default defineConfig({
   site: process.env.SITE_ORIGIN || undefined,
   base,
   trailingSlash: 'always',
+  integrations: [pagefindDev({ base })],
   fonts: [
     {
       // Reading text: a serif drawn for long passages on screen.

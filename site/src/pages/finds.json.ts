@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { books } from '../lib/books.mjs';
+import { smart } from '../lib/text';
 
 interface Gem {
   short: string; title: string; gist: string; quote: string; why: string;
@@ -10,15 +11,6 @@ interface Gem {
 
 // Theme keys from the reading that differ from chapter slugs.
 const chapterOf: Record<string, string> = { philosophy: 'first-principles', i18n_a11y: 'i18n-a11y' };
-
-// Curly quotes, apostrophes and ellipses, as the chapters get from Markdown.
-const smart = (s: string) =>
-  s
-    .replace(/\.\.\./g, '…')
-    .replace(/(^|[\s([{—–\/])"/g, '$1“')
-    .replace(/"/g, '”')
-    .replace(/(^|[\s([{—–\/“])'/g, '$1‘')
-    .replace(/'/g, '’');
 
 export function GET() {
   const gems: Gem[] = JSON.parse(readFileSync(resolve(process.cwd(), '../notes/gems.json'), 'utf8'));
