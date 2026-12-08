@@ -5,9 +5,10 @@ These notes collect ideas, rules, numbers and arguments from 33 platform interfa
 ## How these notes were made
 
 - Every PDF in `pdfs/` was converted to text, using OCR where the text layer was damaged, and read in chunks. The per-chunk notes are in [`raw/`](raw/).
-- The reading produced 2,748 "gems", each with a source page and, where possible, a quotation. About 95% of the quotations were checked mechanically against the book text.
+- The reading produced 2,748 "gems", each with a source page and, where possible, a quotation. About 95% of the quotations were checked mechanically against the book text. They are all in [`gems.json`](gems.json); the field `q` records whether a quotation was verified.
 - The gems were sorted into 22 themes, and each theme was written up as a chapter.
-- Every blockquote in the chapters has been checked against the verified quotations. Quotations that could not be verified are paraphrased, not quoted.
+- Every blockquote in the chapters has been checked against the verified quotations; run `tools/verify-quotes.py` to check them again after editing. Quotations that could not be verified are paraphrased, not quoted.
+- The extracted text, OCR and reading chunks are not in the repository, since they are the full text of the guides. Locally they live in the ignored `sources/` folder next to `pdfs/`.
 - Each entry names the books it draws on and how they differ, and ends with a **Sources** line giving the pages.
 - Where the books disagree, the entry is titled "Disagreement: …". Each chapter ends with a section of dated, odd or wrong material.
 
